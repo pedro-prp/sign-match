@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO base -->
+    <title>Match de Signos | Compatibilidade Astral e Sinastria Amorosa Grátis</title>
+    <meta
+      name="description"
+      content="Descubra seu Match de Signos com porcentagem geral, energia sexual e combinação de humor. Faça sua sinastria amorosa grátis agora."
+    />
+    <meta
+      name="keywords"
+      content="Match de Signos, Compatibilidade Astral, Sinastria Amorosa Grátis, Calculadora de Signos"
+    />
+    <meta name="author" content="Calculadora de Match de Signos" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://example.com/" id="canonicalLink" />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta
+      property="og:title"
+      content="Match de Signos | Compatibilidade Astral e Sinastria Amorosa Grátis"
+      id="ogTitle"
+    />
+    <meta
+      property="og:description"
+      content="Veja sua compatibilidade astral em segundos com análise por elementos e porcentagens de sinergia amorosa."
+      id="ogDescription"
+    />
+    <meta property="og:url" content="https://example.com/" id="ogUrl" />
+    <meta property="og:site_name" content="Match de Signos" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Match de Signos | Compatibilidade Astral e Sinastria Amorosa Grátis"
+      id="twitterTitle"
+    />
+    <meta
+      name="twitter:description"
+      content="Calculadora de compatibilidade astral grátis com análise completa de sinastria amorosa."
+      id="twitterDescription"
+    />
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              mystic: {
+                900: '#120a23',
+                800: '#1c1233',
+                700: '#2a1b4f',
+              },
+              gold: {
+                400: '#f3cc73',
+                500: '#e4b95f',
+                600: '#c89b44',
+              },
+            },
+            boxShadow: {
+              glow: '0 0 0 1px rgba(228,185,95,.25), 0 10px 30px rgba(18,10,35,.6)',
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- JSON-LD dinâmico -->
+    <script type="application/ld+json" id="schemaData">
+      {}
+    </script>
+
+    <style>
+      .stars {
+        background-image:
+          radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.18) 0 1.5px, transparent 2px),
+          radial-gradient(circle at 75% 35%, rgba(255, 255, 255, 0.16) 0 1px, transparent 1.5px),
+          radial-gradient(circle at 40% 75%, rgba(255, 255, 255, 0.14) 0 1px, transparent 1.5px),
+          radial-gradient(circle at 90% 80%, rgba(255, 255, 255, 0.14) 0 1.5px, transparent 2px);
+      }
+
+      .loading-orbit::after {
+        content: '';
+        position: absolute;
+        inset: -6px;
+        border: 2px solid transparent;
+        border-top-color: rgba(228, 185, 95, 0.95);
+        border-radius: 9999px;
+        animation: spin 1s linear infinite;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <body class="min-h-screen bg-mystic-900 text-purple-100 stars">
+    <main class="mx-auto w-full max-w-xl px-4 pb-24 pt-6 sm:px-6">
+      <!-- Placeholder de anúncio topo -->
+      <section
+        class="mb-4 rounded-2xl border border-gold-500/35 bg-mystic-800/70 p-3 text-center text-xs uppercase tracking-widest text-gold-400"
+        aria-label="Espaço para anúncio no topo"
+      >
+        AdSense Top Banner 320x100
+      </section>
+
+      <header class="mb-6 text-center">
+        <p class="text-xs uppercase tracking-[0.25em] text-gold-400">Compatibilidade Astral</p>
+        <h1 class="mt-2 text-3xl font-extrabold leading-tight text-white">
+          Match de Signos
+        </h1>
+        <h2 class="mt-2 text-sm font-medium text-purple-200">
+          Calculadora de Compatibilidade Astral e Sinastria Amorosa Grátis
+        </h2>
+      </header>
+
+      <section class="rounded-3xl border border-purple-300/15 bg-mystic-800/85 p-4 shadow-glow sm:p-5">
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <label class="block">
+            <span class="mb-1 block text-xs font-semibold uppercase tracking-wide text-gold-400">Signo 1</span>
+            <select
+              id="signo1"
+              class="w-full rounded-xl border border-purple-200/15 bg-mystic-700 px-3 py-3 text-sm text-white outline-none ring-gold-500 transition focus:ring-2"
+            >
+              <option value="">Selecione</option>
+            </select>
+          </label>
+          <label class="block">
+            <span class="mb-1 block text-xs font-semibold uppercase tracking-wide text-gold-400">Signo 2</span>
+            <select
+              id="signo2"
+              class="w-full rounded-xl border border-purple-200/15 bg-mystic-700 px-3 py-3 text-sm text-white outline-none ring-gold-500 transition focus:ring-2"
+            >
+              <option value="">Selecione</option>
+            </select>
+          </label>
+        </div>
+
+        <button
+          id="calcularBtn"
+          class="mt-4 w-full rounded-xl bg-gold-500 px-4 py-3 text-sm font-bold uppercase tracking-wide text-mystic-900 transition hover:bg-gold-400"
+        >
+          Calcular Match
+        </button>
+
+        <button
+          id="novoMatchBtn"
+          class="mt-2 w-full rounded-xl border border-gold-500/60 bg-transparent px-4 py-3 text-sm font-bold uppercase tracking-wide text-gold-400 transition hover:bg-gold-500/10"
+        >
+          Gerar Novo Match
+        </button>
+
+        <!-- Estado de loading -->
+        <div id="loadingState" class="mt-5 hidden rounded-2xl border border-gold-500/30 bg-mystic-700/70 p-4">
+          <div class="flex items-center gap-3">
+            <div class="relative h-9 w-9 rounded-full border border-gold-500/70 loading-orbit"></div>
+            <div>
+              <p class="text-sm font-semibold text-gold-400">Consultando os astros...</p>
+              <p class="text-xs text-purple-200">Analisando sinastria, humor e energia do casal</p>
+            </div>
+          </div>
+          <div class="mt-4 h-2 overflow-hidden rounded-full bg-mystic-900/80">
+            <div id="loadingBar" class="h-full w-0 rounded-full bg-gold-500 transition-all duration-300"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Resultado -->
+      <section id="resultadoSection" class="mt-5 hidden">
+        <article class="rounded-3xl border border-gold-500/30 bg-mystic-800/90 p-5 shadow-glow">
+          <p id="pairLabel" class="text-center text-sm font-semibold text-gold-400"></p>
+
+          <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <div class="rounded-2xl border border-purple-200/15 bg-mystic-700/70 p-3 text-center">
+              <p class="text-xs uppercase tracking-wide text-purple-200">Match Geral</p>
+              <p id="geralValue" class="mt-1 text-2xl font-extrabold text-white">0%</p>
+            </div>
+            <div class="rounded-2xl border border-purple-200/15 bg-mystic-700/70 p-3 text-center">
+              <p class="text-xs uppercase tracking-wide text-purple-200">Energia Sexual</p>
+              <p id="sexualValue" class="mt-1 text-2xl font-extrabold text-white">0%</p>
+            </div>
+            <div class="rounded-2xl border border-purple-200/15 bg-mystic-700/70 p-3 text-center">
+              <p class="text-xs uppercase tracking-wide text-purple-200">Combinação de Humor</p>
+              <p id="humorValue" class="mt-1 text-2xl font-extrabold text-white">0%</p>
+            </div>
+          </div>
+
+          <!-- Placeholder de anúncio no meio -->
+          <div
+            class="my-4 rounded-2xl border border-gold-500/35 bg-mystic-700/60 p-3 text-center text-xs uppercase tracking-widest text-gold-400"
+            aria-label="Espaço para anúncio no meio do conteúdo"
+          >
+            AdSense Mid Content 300x250
+          </div>
+
+          <div id="textoSinastria" class="space-y-3 text-sm leading-relaxed text-purple-100"></div>
+        </article>
+      </section>
+
+      <!-- Placeholder de anúncio rodapé -->
+      <footer
+        class="mt-6 rounded-2xl border border-gold-500/35 bg-mystic-800/70 p-3 text-center text-xs uppercase tracking-widest text-gold-400"
+        aria-label="Espaço para anúncio no rodapé"
+      >
+        AdSense Footer Banner 320x100
+      </footer>
+    </main>
+
+    <script>
+      // Base de dados dos signos: elemento, estilo e traços comportamentais
+      const signs = {
+        aries: {
+          nome: 'Áries',
+          elemento: 'Fogo',
+          mode: 'Cardinal',
+          traits: ['intenso', 'direto', 'impulsivo', 'aventureiro'],
+          libido: 90,
+          humor: 65,
+        },
+        touro: {
+          nome: 'Touro',
+          elemento: 'Terra',
+          mode: 'Fixo',
+          traits: ['sensual', 'estável', 'paciente', 'teimoso'],
+          libido: 78,
+          humor: 72,
+        },
+        gemeos: {
+          nome: 'Gêmeos',
+          elemento: 'Ar',
+          mode: 'Mutável',
+          traits: ['comunicativo', 'curioso', 'versátil', 'inquieto'],
+          libido: 72,
+          humor: 88,
+        },
+        cancer: {
+          nome: 'Câncer',
+          elemento: 'Água',
+          mode: 'Cardinal',
+          traits: ['emocional', 'protetor', 'sensível', 'nostálgico'],
+          libido: 70,
+          humor: 64,
+        },
+        leao: {
+          nome: 'Leão',
+          elemento: 'Fogo',
+          mode: 'Fixo',
+          traits: ['carismático', 'dramático', 'leal', 'orgulhoso'],
+          libido: 86,
+          humor: 76,
+        },
+        virgem: {
+          nome: 'Virgem',
+          elemento: 'Terra',
+          mode: 'Mutável',
+          traits: ['analítico', 'prestativo', 'organizado', 'exigente'],
+          libido: 64,
+          humor: 68,
+        },
+        libra: {
+          nome: 'Libra',
+          elemento: 'Ar',
+          mode: 'Cardinal',
+          traits: ['diplomático', 'romântico', 'social', 'indeciso'],
+          libido: 75,
+          humor: 82,
+        },
+        escorpiao: {
+          nome: 'Escorpião',
+          elemento: 'Água',
+          mode: 'Fixo',
+          traits: ['magnético', 'profundo', 'intenso', 'estratégico'],
+          libido: 94,
+          humor: 62,
+        },
+        sagitario: {
+          nome: 'Sagitário',
+          elemento: 'Fogo',
+          mode: 'Mutável',
+          traits: ['livre', 'otimista', 'honesto', 'expansivo'],
+          libido: 82,
+          humor: 90,
+        },
+        capricornio: {
+          nome: 'Capricórnio',
+          elemento: 'Terra',
+          mode: 'Cardinal',
+          traits: ['disciplinado', 'ambicioso', 'reservado', 'focado'],
+          libido: 66,
+          humor: 58,
+        },
+        aquario: {
+          nome: 'Aquário',
+          elemento: 'Ar',
+          mode: 'Fixo',
+          traits: ['independente', 'visionário', 'autêntico', 'racional'],
+          libido: 70,
+          humor: 80,
+        },
+        peixes: {
+          nome: 'Peixes',
+          elemento: 'Água',
+          mode: 'Mutável',
+          traits: ['empático', 'sonhador', 'intuitivo', 'artístico'],
+          libido: 74,
+          humor: 70,
+        },
+      };
+
+      // Afinidade elemental base (sinastria por elemento)
+      const elementMatrix = {
+        Fogo: { Fogo: 82, Terra: 68, Ar: 88, Água: 60 },
+        Terra: { Fogo: 65, Terra: 84, Ar: 62, Água: 86 },
+        Ar: { Fogo: 90, Terra: 64, Ar: 80, Água: 66 },
+        Água: { Fogo: 58, Terra: 87, Ar: 63, Água: 85 },
+      };
+
+      const modeBonus = {
+        Cardinal: { Cardinal: 0, Fixo: 4, Mutável: 6 },
+        Fixo: { Cardinal: 4, Fixo: 2, Mutável: 5 },
+        Mutável: { Cardinal: 6, Fixo: 5, Mutável: 3 },
+      };
+
+      const form = {
+        signo1: document.getElementById('signo1'),
+        signo2: document.getElementById('signo2'),
+        calcularBtn: document.getElementById('calcularBtn'),
+        novoMatchBtn: document.getElementById('novoMatchBtn'),
+      };
+
+      const ui = {
+        loadingState: document.getElementById('loadingState'),
+        loadingBar: document.getElementById('loadingBar'),
+        resultadoSection: document.getElementById('resultadoSection'),
+        pairLabel: document.getElementById('pairLabel'),
+        geralValue: document.getElementById('geralValue'),
+        sexualValue: document.getElementById('sexualValue'),
+        humorValue: document.getElementById('humorValue'),
+        textoSinastria: document.getElementById('textoSinastria'),
+      };
+
+      function clamp(value, min, max) {
+        return Math.max(min, Math.min(max, Math.round(value)));
+      }
+
+      function hashPair(key1, key2) {
+        const str = [key1, key2].sort().join('::');
+        let hash = 0;
+        for (let i = 0; i < str.length; i++) {
+          hash = (hash << 5) - hash + str.charCodeAt(i);
+          hash |= 0;
+        }
+        return Math.abs(hash);
+      }
+
+      function calculateMatch(signKey1, signKey2) {
+        const s1 = signs[signKey1];
+        const s2 = signs[signKey2];
+
+        const elementBase = elementMatrix[s1.elemento][s2.elemento];
+        const modeSynergy = modeBonus[s1.mode][s2.mode];
+
+        const traitsIntersection = s1.traits.filter((t) => s2.traits.includes(t)).length;
+        const traitImpact = traitsIntersection * 3;
+
+        const seed = hashPair(signKey1, signKey2);
+        const microVariance = (seed % 9) - 4;
+
+        const geral = clamp(elementBase + modeSynergy + traitImpact + microVariance, 45, 98);
+
+        const rawSexual = (s1.libido + s2.libido) / 2;
+        const sexualElementBoost =
+          (s1.elemento === 'Fogo' && s2.elemento === 'Ar') ||
+          (s1.elemento === 'Ar' && s2.elemento === 'Fogo') ||
+          (s1.elemento === 'Água' && s2.elemento === 'Terra') ||
+          (s1.elemento === 'Terra' && s2.elemento === 'Água')
+            ? 8
+            : s1.elemento === s2.elemento
+            ? 5
+            : -2;
+        const sexualVariance = ((seed >> 2) % 11) - 5;
+        const sexual = clamp(rawSexual + sexualElementBoost + sexualVariance, 40, 99);
+
+        const humorBase = (s1.humor + s2.humor) / 2;
+        const humorModeBoost = s1.mode === s2.mode ? -2 : 5;
+        const humorVariance = ((seed >> 1) % 13) - 6;
+        const humor = clamp(humorBase + humorModeBoost + humorVariance, 35, 97);
+
+        return { geral, sexual, humor, s1, s2 };
+      }
+
+      function paragraph(text) {
+        const p = document.createElement('p');
+        p.textContent = text;
+        return p;
+      }
+
+      function buildSinastriaText(result) {
+        const { s1, s2, geral, sexual, humor } = result;
+        const sameElement = s1.elemento === s2.elemento;
+        const elementSentence = sameElement
+          ? `Como ambos vibram no elemento ${s1.elemento}, existe uma leitura energética parecida: os dois entendem naturalmente o ritmo emocional um do outro.`
+          : `${s1.nome} (${s1.elemento}) e ${s2.nome} (${s2.elemento}) criam uma troca interessante de opostos e complementos, que pode ser extremamente rica quando existe maturidade emocional.`;
+
+        const sexualLevel = sexual >= 80 ? 'muito alta' : sexual >= 65 ? 'equilibrada' : 'em construção';
+        const humorLevel = humor >= 80 ? 'fluida e leve' : humor >= 65 ? 'boa com ajustes' : 'desafiadora, mas possível';
+
+        return [
+          `${elementSentence} A base de compatibilidade astral de vocês começa com ${geral}% no match geral, indicando um potencial real de conexão quando ambos respeitam diferenças de tempo, linguagem afetiva e prioridades pessoais.`,
+          `Na química íntima, a energia sexual aparece como ${sexual}% — uma intensidade ${sexualLevel}. O traço ${s1.traits[0]} de ${s1.nome} encontra o lado ${s2.traits[0]} de ${s2.nome}, formando um magnetismo que pode crescer muito com confiança, presença e comunicação aberta sobre desejos.`,
+          `No dia a dia, a combinação de humor marca ${humor}%, considerada ${humorLevel}. Situações de estresse tendem a ser resolvidas melhor quando ${s1.nome} desacelera reações impulsivas e ${s2.nome} verbaliza expectativas sem acumular frustração.`,
+          `A sinastria amorosa grátis sugere que o ponto-chave deste casal está no equilíbrio entre paixão e rotina. Quanto mais vocês transformarem diferenças em estratégia de parceria, mais a relação se torna estável, divertida e emocionalmente nutritiva no longo prazo.`,
+        ];
+      }
+
+      function updateSeo(signName1, signName2, match, includeQuery = true) {
+        const isResult = match > 0;
+        const title = isResult
+          ? `${signName1} e ${signName2}: Match de Signos (${match}% Compatibilidade Astral)`
+          : 'Match de Signos | Compatibilidade Astral e Sinastria Amorosa Grátis';
+        const description = isResult
+          ? `Veja a sinastria amorosa grátis entre ${signName1} e ${signName2}: ${match}% de match geral, com análise de energia sexual e combinação de humor.`
+          : 'Descubra seu Match de Signos com porcentagem geral, energia sexual e combinação de humor. Faça sua sinastria amorosa grátis agora.';
+
+        document.title = title;
+
+        const descriptionMeta = document.querySelector('meta[name="description"]');
+        if (descriptionMeta) descriptionMeta.setAttribute('content', description);
+
+        const setMetaById = (id, value) => {
+          const el = document.getElementById(id);
+          if (el) el.setAttribute('content', value);
+        };
+
+        setMetaById('ogTitle', title);
+        setMetaById('ogDescription', description);
+        setMetaById('twitterTitle', title);
+        setMetaById('twitterDescription', description);
+
+        const queryUrl = includeQuery
+          ? `${location.origin}${location.pathname}?s1=${encodeURIComponent(signName1)}&s2=${encodeURIComponent(signName2)}`
+          : `${location.origin}${location.pathname}`;
+
+        const canonicalLink = document.getElementById('canonicalLink');
+        if (canonicalLink) canonicalLink.setAttribute('href', queryUrl);
+
+        const ogUrl = document.getElementById('ogUrl');
+        if (ogUrl) ogUrl.setAttribute('content', queryUrl);
+
+        history.replaceState({}, '', includeQuery ? queryUrl : location.pathname);
+
+        const schema = {
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'WebApplication',
+              name: 'Calculadora de Match de Signos',
+              applicationCategory: 'LifestyleApplication',
+              operatingSystem: 'Any',
+              inLanguage: 'pt-BR',
+              description,
+              url: queryUrl,
+              keywords: 'Match de Signos, Compatibilidade Astral, Sinastria Amorosa Grátis',
+            },
+            {
+              '@type': 'Article',
+              headline: title,
+              description,
+              about: ['Match de Signos', 'Compatibilidade Astral', 'Sinastria Amorosa Grátis'],
+              author: {
+                '@type': 'Organization',
+                name: 'Calculadora de Match de Signos',
+              },
+              mainEntityOfPage: queryUrl,
+            },
+          ],
+        };
+
+        const schemaScript = document.getElementById('schemaData');
+        if (schemaScript) schemaScript.textContent = JSON.stringify(schema);
+      }
+
+      function renderResult(result, signKey1, signKey2) {
+        ui.pairLabel.textContent = `${result.s1.nome} ✦ ${result.s2.nome}`;
+        ui.geralValue.textContent = `${result.geral}%`;
+        ui.sexualValue.textContent = `${result.sexual}%`;
+        ui.humorValue.textContent = `${result.humor}%`;
+
+        ui.textoSinastria.innerHTML = '';
+        buildSinastriaText(result).forEach((text) => {
+          ui.textoSinastria.appendChild(paragraph(text));
+        });
+
+        ui.resultadoSection.classList.remove('hidden');
+        updateSeo(result.s1.nome, result.s2.nome, result.geral);
+
+        // Mantém seleção atual para compartilhamento
+        form.signo1.value = signKey1;
+        form.signo2.value = signKey2;
+      }
+
+      async function fakeLoading() {
+        ui.loadingState.classList.remove('hidden');
+        ui.loadingBar.style.width = '0%';
+
+        const steps = [18, 33, 49, 67, 81, 100];
+        for (const step of steps) {
+          await new Promise((resolve) => setTimeout(resolve, 180));
+          ui.loadingBar.style.width = `${step}%`;
+        }
+
+        await new Promise((resolve) => setTimeout(resolve, 250));
+        ui.loadingState.classList.add('hidden');
+      }
+
+      function pickRandomSign(excludeKey) {
+        const all = Object.keys(signs);
+        const filtered = excludeKey ? all.filter((k) => k !== excludeKey) : all;
+        const idx = Math.floor(Math.random() * filtered.length);
+        return filtered[idx];
+      }
+
+      async function calculateFromForm() {
+        const signKey1 = form.signo1.value;
+        const signKey2 = form.signo2.value;
+
+        if (!signKey1 || !signKey2) {
+          alert('Selecione os dois signos para calcular a compatibilidade astral.');
+          return;
+        }
+
+        await fakeLoading();
+        const result = calculateMatch(signKey1, signKey2);
+        renderResult(result, signKey1, signKey2);
+      }
+
+      async function generateNewMatch() {
+        const s1 = pickRandomSign();
+        const s2 = pickRandomSign(s1);
+        form.signo1.value = s1;
+        form.signo2.value = s2;
+        await calculateFromForm();
+      }
+
+      function populateSelects() {
+        Object.entries(signs).forEach(([key, value]) => {
+          const option1 = document.createElement('option');
+          option1.value = key;
+          option1.textContent = value.nome;
+
+          const option2 = option1.cloneNode(true);
+          form.signo1.appendChild(option1);
+          form.signo2.appendChild(option2);
+        });
+      }
+
+      function hydrateFromQuery() {
+        const params = new URLSearchParams(location.search);
+        const s1Name = params.get('s1');
+        const s2Name = params.get('s2');
+
+        if (!s1Name || !s2Name) return;
+
+        const entry1 = Object.entries(signs).find(([, v]) => v.nome === s1Name);
+        const entry2 = Object.entries(signs).find(([, v]) => v.nome === s2Name);
+
+        if (entry1 && entry2) {
+          form.signo1.value = entry1[0];
+          form.signo2.value = entry2[0];
+          calculateFromForm();
+        }
+      }
+
+      form.calcularBtn.addEventListener('click', calculateFromForm);
+      form.novoMatchBtn.addEventListener('click', generateNewMatch);
+
+      populateSelects();
+
+      const startupParams = new URLSearchParams(location.search);
+      if (startupParams.has('s1') && startupParams.has('s2')) {
+        hydrateFromQuery();
+      } else {
+        // SEO inicial para indexação sem query string
+        updateSeo('Seu Signo', 'Crush', 0, false);
+      }
+    </script>
+  </body>
+</html>
